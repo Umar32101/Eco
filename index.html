@@ -1,0 +1,767 @@
+<!-- ========== STYLES ========== -->
+<!doctype html>
+<html lang="en">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ECo Consultant - Study Abroad</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="/_sdk/element_sdk.js"></script>
+  <style>
+        /* ========== ROOT & GENERAL ========== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html, body {
+            width: 100%;
+            height: 100%;
+            overflow-x: hidden;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #333;
+        }
+
+        /* ========== NAVIGATION STYLES ========== */
+        .navbar {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+            padding: 1rem 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            cursor: pointer;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links li a {
+            color: #333;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .nav-links li a:hover,
+        .nav-links li a.active {
+            color: #667eea;
+        }
+
+        .nav-links li a.active::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+
+        /* ========== HERO SECTION STYLES ========== */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            overflow: hidden;
+            position: relative;
+        }
+
+        .hero-content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            max-width: 1200px;
+            width: 100%;
+            padding: 2rem;
+            gap: 3rem;
+            flex-wrap: wrap;
+        }
+
+        .hero-text {
+            flex: 1;
+            min-width: 300px;
+            color: white;
+            animation: slideInLeft 1s ease;
+        }
+
+        .hero-text h1 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+            line-height: 1.2;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        .hero-text p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            opacity: 0.95;
+            line-height: 1.6;
+        }
+
+        .hero-btn {
+            display: inline-block;
+            background: white;
+            color: #667eea;
+            padding: 1rem 2.5rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: none;
+        }
+
+        .hero-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .hero-image {
+            flex: 1;
+            min-width: 300px;
+            position: relative;
+            height: 400px;
+            animation: slideInRight 1s ease;
+        }
+
+        /* ========== AIRPLANE ANIMATION ========== */
+        .airplane {
+            position: absolute;
+            font-size: 5rem;
+            animation: flyDiagonal 15s infinite ease-in-out;
+            z-index: 10;
+            filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.2));
+        }
+
+        @keyframes flyDiagonal {
+            0% {
+                left: -50px;
+                top: 50%;
+                transform: translateY(-50%) rotateZ(-20deg) scale(1);
+            }
+            25% {
+                left: 25%;
+                top: 30%;
+                transform: translateY(-50%) rotateZ(-10deg) scale(1.1);
+            }
+            50% {
+                left: 50%;
+                top: 10%;
+                transform: translateY(-50%) rotateZ(0deg) scale(1.2);
+            }
+            75% {
+                left: 75%;
+                top: 30%;
+                transform: translateY(-50%) rotateZ(10deg) scale(1.1);
+            }
+            100% {
+                left: calc(100% + 50px);
+                top: 50%;
+                transform: translateY(-50%) rotateZ(20deg) scale(1);
+            }
+        }
+
+        .university-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 20px;
+            opacity: 0;
+            transition: opacity 1s ease;
+        }
+
+        .university-image.show {
+            opacity: 1;
+        }
+
+        /* ========== SCROLL INDICATOR ========== */
+        .scroll-indicator {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+            animation: bounce 2s infinite;
+        }
+
+        .scroll-indicator-text {
+            color: white;
+            font-size: 0.9rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .scroll-indicator-icon {
+            width: 30px;
+            height: 50px;
+            border: 2px solid white;
+            border-radius: 15px;
+            position: relative;
+            display: flex;
+            justify-content: center;
+        }
+
+        .scroll-indicator-icon::after {
+            content: '';
+            width: 4px;
+            height: 8px;
+            background: white;
+            border-radius: 2px;
+            animation: scrollWheel 1.5s infinite;
+        }
+
+        @keyframes scrollWheel {
+            0% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+            100% {
+                opacity: 0;
+                transform: translateY(15px);
+            }
+        }
+
+        @keyframes bounce {
+            0%, 100% {
+                transform: translateX(-50%) translateY(0);
+            }
+            50% {
+                transform: translateX(-50%) translateY(-10px);
+            }
+        }
+
+        /* ========== PAGE SECTIONS ========== */
+        .page-section {
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes slideInRight {
+            from {
+                opacity: 0;
+                transform: translateX(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        /* ========== CARD STYLES ========== */
+        .card {
+            background: white;
+            border-radius: 15px;
+            padding: 2rem;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        /* ========== SECTION CONTAINER ========== */
+        .section-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 4rem 2rem;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: 800;
+            text-align: center;
+            margin-bottom: 3rem;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* ========== GRID LAYOUT ========== */
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+        }
+
+        /* ========== FORM STYLES ========== */
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: #333;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.8rem;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: border-color 0.3s ease;
+            font-family: inherit;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        .form-btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 8px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            width: 100%;
+        }
+
+        .form-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.3);
+        }
+
+        .form-success {
+            background: #d4edda;
+            color: #155724;
+            padding: 1rem;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+            display: none;
+        }
+
+        .form-success.show {
+            display: block;
+            animation: slideInLeft 0.5s ease;
+        }
+
+        /* ========== SOCIAL ICONS ========== */
+        .social-icons {
+            display: flex;
+            gap: 1.5rem;
+            margin-top: 2rem;
+            justify-content: center;
+        }
+
+        .social-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            font-size: 1.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .social-icon:hover {
+            transform: translateY(-5px) scale(1.1);
+        }
+
+        /* ========== TESTIMONIAL STYLES ========== */
+        .testimonial-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .testimonial-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .stars {
+            color: #ffc107;
+            margin-bottom: 1rem;
+        }
+
+        /* ========== RESPONSIVE ========== */
+        @media (max-width: 768px) {
+            .nav-links {
+                gap: 1rem;
+                font-size: 0.9rem;
+            }
+
+            .hero-text h1 {
+                font-size: 2rem;
+            }
+
+            .hero-content {
+                gap: 1.5rem;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .hero-image {
+                height: 300px;
+            }
+        }
+
+        /* ========== FOOTER ========== */
+        footer {
+            background: #2d2d2d;
+            color: white;
+            text-align: center;
+            padding: 2rem;
+            margin-top: 2rem;
+        }
+    </style>
+  <style>body { box-sizing: border-box; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+ </head>
+ <body class="h-full w-full"><!-- ========== NAVIGATION ========== -->
+  <nav class="navbar">
+   <div class="nav-container">
+    <div class="logo" onclick="navigateTo('home')">
+     🌍 ECo Consultant
+    </div>
+    <ul class="nav-links">
+     <li><a class="active" onclick="navigateTo('home')">Home</a></li>
+     <li><a onclick="navigateTo('about')">About Us</a></li>
+     <li><a onclick="navigateTo('services')">Services</a></li>
+     <li><a onclick="navigateTo('destinations')">Destinations</a></li>
+     <li><a onclick="navigateTo('testimonials')">Success Stories</a></li>
+     <li><a onclick="navigateTo('contact')">Contact</a></li>
+    </ul>
+   </div>
+  </nav><!-- ========== HOME PAGE ========== -->
+  <div id="home" class="page-section active">
+   <section class="hero">
+    <div class="hero-content">
+     <div class="hero-text">
+      <h1 id="heroTitle">ECo Consultant</h1>
+      <p id="heroSubtitle">Your Gateway to Global Education</p><button class="hero-btn" onclick="navigateTo('contact')">Get Started →</button>
+     </div>
+     <div class="hero-image">
+      <div class="airplane" id="airplane">
+       ✈️
+      </div><img id="universityImg" class="university-image" src="https://images.unsplash.com/photo-1427504494785-cdaf02e20e32?w=500&amp;h=400&amp;fit=crop" alt="University" loading="lazy" onerror="this.style.background='#667eea'">
+     </div>
+    </div>
+    <div class="scroll-indicator">
+     <div class="scroll-indicator-text">
+      Scroll Down
+     </div>
+     <div class="scroll-indicator-icon"></div>
+    </div>
+   </section>
+  </div><!-- ========== ABOUT PAGE ========== -->
+  <div id="about" class="page-section">
+   <section class="section-container">
+    <h2 class="section-title">About ECo Consultant</h2>
+    <div class="grid-2">
+     <div class="card">
+      <h3 style="font-size: 1.5rem; margin-bottom: 1rem; color: #667eea;">🎯 Our Mission</h3>
+      <p>We empower students to achieve their dreams of studying abroad by providing personalized guidance, expert counseling, and comprehensive support throughout their academic journey.</p>
+     </div>
+     <div class="card">
+      <h3 style="font-size: 1.5rem; margin-bottom: 1rem; color: #667eea;">💪 Why Choose Us</h3>
+      <p>With 10+ years of experience, a 98% success rate, and partnerships with 500+ universities worldwide, we're your trusted partner in global education.</p>
+     </div>
+    </div>
+   </section>
+  </div><!-- ========== SERVICES PAGE ========== -->
+  <div id="services" class="page-section">
+   <section class="section-container">
+    <h2 class="section-title">Our Services</h2>
+    <div class="grid-3">
+     <div class="card">
+      <h3 style="font-size: 1.3rem; margin-bottom: 1rem;">📚 University Selection</h3>
+      <p>Expert guidance to find the perfect university matching your goals, budget, and interests.</p>
+     </div>
+     <div class="card">
+      <h3 style="font-size: 1.3rem; margin-bottom: 1rem;">📋 Application Support</h3>
+      <p>Complete assistance with application forms, essays, and document preparation.</p>
+     </div>
+     <div class="card">
+      <h3 style="font-size: 1.3rem; margin-bottom: 1rem;">🛂 Visa Assistance</h3>
+      <p>Professional guidance through the entire visa application process.</p>
+     </div>
+     <div class="card">
+      <h3 style="font-size: 1.3rem; margin-bottom: 1rem;">🏆 Test Preparation</h3>
+      <p>Coaching for IELTS, TOEFL, SAT, GRE, and other entrance exams.</p>
+     </div>
+     <div class="card">
+      <h3 style="font-size: 1.3rem; margin-bottom: 1rem;">💰 Scholarship Guidance</h3>
+      <p>Identify and apply for scholarships and financial aid opportunities.</p>
+     </div>
+     <div class="card">
+      <h3 style="font-size: 1.3rem; margin-bottom: 1rem;">🌐 Pre-Arrival Support</h3>
+      <p>Help with accommodation, city orientation, and settling in abroad.</p>
+     </div>
+    </div>
+   </section>
+  </div><!-- ========== DESTINATIONS PAGE ========== -->
+  <div id="destinations" class="page-section">
+   <section class="section-container">
+    <h2 class="section-title">Popular Destinations</h2>
+    <div class="grid-3">
+     <div class="card" style="text-align: center;">
+      <h3 style="font-size: 1.5rem; margin-bottom: 0.5rem;">🇺🇸 United States</h3>
+      <p>Top-ranked universities with diverse programs and career opportunities.</p>
+     </div>
+     <div class="card" style="text-align: center;">
+      <h3 style="font-size: 1.5rem; margin-bottom: 0.5rem;">🇬🇧 United Kingdom</h3>
+      <p>Prestigious institutions with centuries of academic excellence.</p>
+     </div>
+     <div class="card" style="text-align: center;">
+      <h3 style="font-size: 1.5rem; margin-bottom: 0.5rem;">🇨🇦 Canada</h3>
+      <p>Affordable quality education with post-study work opportunities.</p>
+     </div>
+     <div class="card" style="text-align: center;">
+      <h3 style="font-size: 1.5rem; margin-bottom: 0.5rem;">🇦🇺 Australia</h3>
+      <p>Modern universities and excellent living standards.</p>
+     </div>
+     <div class="card" style="text-align: center;">
+      <h3 style="font-size: 1.5rem; margin-bottom: 0.5rem;">🇩🇪 Germany</h3>
+      <p>World-class education at affordable tuition fees.</p>
+     </div>
+     <div class="card" style="text-align: center;">
+      <h3 style="font-size: 1.5rem; margin-bottom: 0.5rem;">🇳🇿 New Zealand</h3>
+      <p>Safe, beautiful country with innovative education systems.</p>
+     </div>
+    </div>
+   </section>
+  </div><!-- ========== SUCCESS STORIES PAGE ========== -->
+  <div id="testimonials" class="page-section">
+   <section class="section-container">
+    <h2 class="section-title">Success Stories</h2>
+    <div class="grid-2">
+     <div class="testimonial-card">
+      <div class="stars">
+       ⭐⭐⭐⭐⭐
+      </div>
+      <p>"ECo Consultant made my dream of studying in the US a reality. Their guidance was invaluable!"</p>
+      <p style="margin-top: 1rem; font-weight: 600;">- Rajesh Kumar</p>
+     </div>
+     <div class="testimonial-card">
+      <div class="stars">
+       ⭐⭐⭐⭐⭐
+      </div>
+      <p>"The visa process seemed daunting, but their team handled everything perfectly."</p>
+      <p style="margin-top: 1rem; font-weight: 600;">- Priya Singh</p>
+     </div>
+     <div class="testimonial-card">
+      <div class="stars">
+       ⭐⭐⭐⭐⭐
+      </div>
+      <p>"Got accepted to my top 3 choices! Couldn't have done it without ECo Consultant."</p>
+      <p style="margin-top: 1rem; font-weight: 600;">- Arjun Patel</p>
+     </div>
+     <div class="testimonial-card">
+      <div class="stars">
+       ⭐⭐⭐⭐⭐
+      </div>
+      <p>"Professional, responsive, and genuinely caring about student success."</p>
+      <p style="margin-top: 1rem; font-weight: 600;">- Neha Sharma</p>
+     </div>
+     <div class="testimonial-card">
+      <div class="stars">
+       ⭐⭐⭐⭐⭐
+      </div>
+      <p>"Best decision was choosing ECo for my study abroad journey!"</p>
+      <p style="margin-top: 1rem; font-weight: 600;">- Amit Verma</p>
+     </div>
+     <div class="testimonial-card">
+      <div class="stars">
+       ⭐⭐⭐⭐⭐
+      </div>
+      <p>"They provide holistic support from start to finish. Highly recommended!"</p>
+      <p style="margin-top: 1rem; font-weight: 600;">- Anjali Desai</p>
+     </div>
+    </div>
+   </section>
+  </div><!-- ========== CONTACT PAGE ========== -->
+  <div id="contact" class="page-section">
+   <section class="section-container">
+    <h2 class="section-title">Contact Us</h2>
+    <div class="grid-2">
+     <div class="card">
+      <h3 style="font-size: 1.5rem; margin-bottom: 1.5rem;">Get In Touch</h3>
+      <form onsubmit="handleFormSubmit(event)">
+       <div class="form-success" id="successMessage">
+        ✓ Thank you! We'll get back to you soon.
+       </div>
+       <div class="form-group"><label for="name">Full Name</label> <input type="text" id="name" name="name" required>
+       </div>
+       <div class="form-group"><label for="email">Email Address</label> <input type="email" id="email" name="email" required>
+       </div>
+       <div class="form-group"><label for="phone">Phone Number</label> <input type="tel" id="phone" name="phone" required>
+       </div>
+       <div class="form-group"><label for="message">Message</label> <textarea id="message" name="message" rows="5" required></textarea>
+       </div><button type="submit" class="form-btn">Send Message</button>
+      </form>
+     </div>
+     <div class="card">
+      <h3 style="font-size: 1.5rem; margin-bottom: 1.5rem;">Connect With Us</h3>
+      <div style="line-height: 2;">
+       <p><strong>📍 Address:</strong></p>
+       <p>ECo Consultant Office, New Delhi, India</p>
+       <p style="margin-top: 1.5rem;"><strong>📞 Phone:</strong></p>
+       <p>+91-9876543210</p>
+       <p style="margin-top: 1.5rem;"><strong>✉️ Email:</strong></p>
+       <p>info@ecoconsultant.com</p>
+       <p style="margin-top: 1.5rem;"><strong>⏰ Hours:</strong></p>
+       <p>Mon - Sat: 9:00 AM - 6:00 PM</p>
+      </div>
+      <h4 style="margin-top: 2rem; margin-bottom: 1rem;">Follow Us</h4>
+      <div class="social-icons"><a href="https://facebook.com" target="_blank" rel="noopener noreferrer" class="social-icon" title="Facebook">f</a> <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="social-icon" title="Instagram">📷</a> <a href="https://wa.me/919876543210" target="_blank" rel="noopener noreferrer" class="social-icon" title="WhatsApp">💬</a> <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" class="social-icon" title="LinkedIn">in</a>
+      </div>
+     </div>
+    </div>
+   </section>
+  </div><!-- ========== FOOTER ========== -->
+  <footer>
+   <p>© 2024 ECo Consultant. All rights reserved. | Helping Students Achieve Their Dreams 🌍</p>
+  </footer><!-- ========== JAVASCRIPT ========== -->
+  <script>
+        // ========== NAVIGATION FUNCTIONS ==========
+        function navigateTo(page) {
+            // Update active nav link
+            const navLinks = document.querySelectorAll('.nav-links a');
+            navLinks.forEach(link => link.classList.remove('active'));
+            event.target.classList.add('active');
+
+            // Scroll to the section
+            const section = document.getElementById(page);
+            if (section) {
+                section.scrollIntoView({ behavior: 'smooth' });
+            }
+
+            // Reset hero animation when navigating home
+            if (page === 'home') {
+                resetHeroAnimation();
+            }
+        }
+
+        // ========== HERO ANIMATION LOGIC ==========
+        function resetHeroAnimation() {
+            const airplane = document.getElementById('airplane');
+            const universityImg = document.getElementById('universityImg');
+            const heroTitle = document.getElementById('heroTitle');
+            const heroSubtitle = document.getElementById('heroSubtitle');
+
+            // Reset airplane visibility
+            airplane.style.display = 'block';
+            universityImg.classList.remove('show');
+            heroTitle.textContent = 'ECo Consultant';
+            heroSubtitle.textContent = 'Your Gateway to Global Education';
+
+            // Set timeout for transformation after 5 seconds
+            setTimeout(() => {
+                airplane.style.display = 'none';
+                universityImg.classList.add('show');
+                heroTitle.textContent = 'Study Abroad';
+                heroSubtitle.textContent = 'Unlock Your Global Potential';
+            }, 5000);
+        }
+
+        // ========== FORM HANDLING ==========
+        function handleFormSubmit(event) {
+            event.preventDefault();
+
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+            const phone = document.getElementById('phone').value;
+            const message = document.getElementById('message').value;
+
+            // Show success message
+            const successMessage = document.getElementById('successMessage');
+            successMessage.classList.add('show');
+
+            // Reset form
+            event.target.reset();
+
+            // Hide success message after 5 seconds
+            setTimeout(() => {
+                successMessage.classList.remove('show');
+            }, 5000);
+        }
+
+        // ========== INITIALIZATION ==========
+        document.addEventListener('DOMContentLoaded', () => {
+            resetHeroAnimation();
+        });
+    </script>
+ </body>
+</html>
